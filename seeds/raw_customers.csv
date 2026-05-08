@@ -1,0 +1,8 @@
+id,first_name,last_name,email,signup_date
+1,Alice,Kim,alice@example.com,2025-01-12
+2,Bob,Lee,bob@example.com,2025-02-03
+3,Charlie,Park,charlie@example.com,2025-02-19
+4,Dana,Choi,dana@example.com,2025-03-05
+5,Eli,Jung,eli@example.com,2025-03-21
+6,Faye,Han,faye@example.com,2025-04-02
+7,Gus,Yoon,gus@example.com,2025-04-15

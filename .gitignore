@@ -1,0 +1,39 @@
+# --- dbt build artifacts ---
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# --- DuckDB local DB files (PoC 데이터, 매번 dbt seed/run으로 재생성됨) ---
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# --- Python / uv ---
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- Claude Code local state ---
+.claude/
+
+# --- Secrets (안전장치: 실수로 만든 .env 류 차단) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- 만약 ~/.dbt/profiles.yml 대신 프로젝트 안에서 진짜 자격증명을 쓰게 된다면
+#     아래 줄 주석 해제할 것. 이 PoC의 profiles.yml은 DuckDB 로컬 파일만
+#     가리키므로 시크릿 없음 → 일부러 커밋한다.
+# profiles.yml

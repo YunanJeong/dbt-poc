@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "고객 정제 모델"
+    columns:
+      - name: customer_id
+        description: "고객 PK"
+        tests:
+          - not_null
+          - unique
+      - name: email
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "주문 정제 모델"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          # FK 무결성: stg_customers.customer_id 에 존재해야 함
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'returned']
+      - name: amount
+        tests:
+          - not_null

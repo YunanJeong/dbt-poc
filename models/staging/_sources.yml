@@ -1,0 +1,21 @@
+version: 2
+
+# seed로 적재된 raw 테이블을 "source"로 선언.
+# staging 모델에서 source('raw', 'raw_customers') 처럼 참조한다.
+# 이 선언이 있어야 lineage 그래프에 raw 데이터가 노드로 잡힌다.
+sources:
+  - name: raw
+    schema: main_raw       # seeds 의 +schema: raw + DuckDB 기본 catalog(main) 결합
+    tables:
+      - name: raw_customers
+        description: "고객 마스터 (시드 CSV로 적재)"
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: raw_orders
+        description: "주문 트랜잭션 (시드 CSV로 적재)"
+        columns:
+          - name: id
+            tests: [not_null, unique]
+          - name: customer_id
+            tests: [not_null]

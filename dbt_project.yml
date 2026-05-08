@@ -1,0 +1,33 @@
+name: 'dbt_poc'
+version: '0.1.0'
+config-version: 2
+
+# profiles.yml의 어떤 프로필을 쓸지
+profile: 'dbt_poc'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# 폴더별 기본 materialization 정책
+# staging은 view (가볍게), marts는 table (조회 빠르게)
+models:
+  dbt_poc:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  dbt_poc:
+    +schema: raw

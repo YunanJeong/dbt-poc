@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: customer_orders
+    description: "고객 단위 LTV / 주문 횟수 마트"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests: [not_null]
+      - name: order_count
+        tests: [not_null]
+      - name: lifetime_value
+        tests: [not_null]

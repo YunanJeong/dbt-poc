@@ -1,0 +1,12 @@
+# 보통은 ~/.dbt/profiles.yml 에 두지만, PoC는 재현 편의를 위해 프로젝트에 둔다.
+# 실행 시 --profiles-dir . 로 위치를 알려준다.
+dbt_poc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb           # DuckDB 파일 (없으면 자동 생성됨)
+      threads: 4
+      # DuckDB는 schema 단위로 테이블을 분리한다.
+      # dbt는 위 dbt_project.yml의 +schema 설정에 따라
+      # main_raw, main_staging, main_marts 같은 스키마를 자동 생성한다.
